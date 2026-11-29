@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/logoVantage.png" type="image/png">
   <title>Panel de administración — Vantage Community</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="navidad-temprano.js"></script>
 </head>
 <body>
+
+  <div id="luces-navidad" class="luces-navidad" aria-hidden="true"></div>
+  <div id="nieve-navidad" class="nieve-navidad" aria-hidden="true"></div>
 
   <div id="barra-admin">
     <a href="index.html" id="link-volver-sitio">← Volver al sitio</a>
@@ -28,6 +33,7 @@
       <nav class="tabs-admin">
         <button class="tab-admin activo" data-panel="panel-novedades">Novedades</button>
         <button class="tab-admin" data-panel="panel-avisos">Avisos</button>
+        <button class="tab-admin" data-panel="panel-ajustes">Ajustes</button>
       </nav>
 
       <!-- Panel de Novedades -->
@@ -56,36 +62,71 @@
 
         <form id="form-aviso" class="form-admin">
           <div class="campo">
-            <label for="aviso-titulo">Título</label>
-            <input type="text" id="aviso-titulo" name="titulo" required>
+            <label for="aviso-imagen">Poster (imagen)</label>
+            <input type="file" id="aviso-imagen" name="imagen" accept="image/png,image/jpeg,image/webp" required>
+            <small class="ayuda-campo">PNG, JPG o WEBP. Se ajusta solo al formato vertical 3:4.</small>
+          </div>
+
+          <div class="vista-previa-poster" id="vista-previa-poster" hidden>
+            <img id="imagen-previa" alt="Vista previa del poster">
+            <small class="ayuda-campo">Así se verá en el carrusel.</small>
           </div>
 
           <div class="campo">
-            <label for="aviso-texto">Texto</label>
-            <textarea id="aviso-texto" name="texto" rows="3" required></textarea>
+            <label for="aviso-titulo">Título (descripción de la imagen)</label>
+            <input type="text" id="aviso-titulo" name="titulo" maxlength="100" required>
+            <small class="ayuda-campo">No se ve en pantalla. Lo leen los lectores de pantalla.</small>
           </div>
 
           <div class="campo">
-            <label for="aviso-enlace">¿A dónde lleva esta tarjeta?</label>
+            <label for="aviso-enlace">¿A dónde lleva este poster?</label>
             <select id="aviso-enlace" name="enlace" required>
               <option value="">Selecciona una sección...</option>
               <option value="index.html#inicio">Inicio</option>
+              <option value="academia.html">Academia</option>
               <option value="informacion.html">Información</option>
               <option value="registro.html">Registro</option>
               <option value="login.html">Iniciar sesión</option>
             </select>
           </div>
 
-          <button type="submit" id="btn-guardar-aviso">Agregar aviso</button>
-          <p id="mensaje-aviso"></p>
+          <button type="submit" id="btn-guardar-aviso">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="texto-boton">Agregar aviso</span>
+          </button>
+
+          <button type="button" id="btn-cancelar-edicion-aviso" hidden>Cancelar edición</button>
+
+          <p id="mensaje-aviso" aria-live="polite"></p>
         </form>
 
         <div id="lista-avisos"></div>
       </div>
 
+      <!-- Panel de Ajustes -->
+      <div class="panel-contenido" id="panel-ajustes">
+
+        <div class="tarjeta-ajuste">
+          <div class="ajuste-texto">
+            <h3 id="titulo-ajuste-navidad">Modo navideño</h3>
+            <p>Activa las luces, la nieve, los colores y el logo navideño en todo el sitio.</p>
+            <p class="ajuste-nota">Los visitantes lo ven en unos minutos, la próxima vez que abran o actualicen una página.</p>
+          </div>
+
+          <label class="interruptor" for="interruptor-navidad">
+            <input type="checkbox" id="interruptor-navidad" role="switch" aria-labelledby="titulo-ajuste-navidad" disabled>
+            <span class="interruptor-pista" aria-hidden="true"></span>
+            <span class="interruptor-estado" id="estado-navidad">Cargando...</span>
+          </label>
+        </div>
+
+        <p id="mensaje-ajustes" aria-live="polite"></p>
+      </div>
+
     </section>
   </main>
 
+  <script src="navidad.js"></script>
   <script src="panel-admin.js"></script>
 </body>
 </html>

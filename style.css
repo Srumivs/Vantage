@@ -305,9 +305,11 @@ nav.expandido .menu {
   color: var(--color-plata);
 }
 
+/* sección avisos */
 #avisos {
-  padding: 48px 24px;
+  padding: 48px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
 }
 
 #avisos h2 {
@@ -315,8 +317,109 @@ nav.expandido .menu {
   font-weight: 700;
   font-size: 26px;
   color: #ffffff;
-  text-align: center;
-  margin-bottom: 32px;
+  padding: 0 24px;
+  margin-bottom: 24px;
+}
+
+/* ventana del carrusel */
+.carrusel-avisos {
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.carrusel-avisos::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel-avisos.arrastrando {
+  cursor: grabbing;
+}
+
+/* fila de posters */
+.pista-avisos {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  min-width: 100%;
+  justify-content: center;
+  padding: 12px 24px 20px;
+}
+
+/* cada poster */
+.poster-aviso {
+  flex: 0 0 auto;
+  display: block;
+  width: 220px;
+  aspect-ratio: 3 / 4;
+  border: 1px solid rgba(91, 184, 232, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--color-navy);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.poster-aviso img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.poster-aviso:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-azul-hielo);
+  box-shadow: 0 12px 26px rgba(91, 184, 232, 0.2);
+}
+
+.poster-aviso:focus-visible {
+  outline: 2px solid var(--color-azul-hielo);
+  outline-offset: 3px;
+}
+
+/* mensaje debajo del carrusel */
+#mensaje-avisos {
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  color: var(--color-plata);
+  margin-top: 12px;
+  padding: 0 24px;
+}
+
+#mensaje-avisos:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-aviso {
+    transition: none;
+  }
+
+  .poster-aviso:hover {
+    transform: none;
+  }
+}
+
+/* celular: posters más chicos */
+@media (max-width: 600px) {
+  .poster-aviso {
+    width: 160px;
+  }
+
+  .pista-avisos {
+    gap: 14px;
+  }
 }
 
 .accesos-rapidos {
@@ -1382,5 +1485,847 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 1.8s;
+  }
+}
+
+/* página academia */
+#academia {
+  padding: 120px 24px 64px;
+  text-align: center;
+}
+
+#academia h1 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 36px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.subtitulo-academia {
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  color: var(--color-plata);
+}
+
+/* colores de cada bloque */
+#wololo-academy {
+  --acento: #5bb8e8;
+  --borde-1: #5bb8e8;
+  --borde-2: #2f6fed;
+  --tela-1: #12295a;
+  --tela-2: #0a1730;
+}
+
+#academia-creadores {
+  --acento: #e8ecf2;
+  --borde-1: #f5f7fa;
+  --borde-2: #6b7488;
+  --tela-1: #2a3246;
+  --tela-2: #121827;
+}
+
+/* título de cada bloque */
+.bloque-academia {
+  margin-top: 56px;
+}
+
+.bloque-academia h2 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--acento);
+  margin-bottom: 8px;
+}
+
+.bloque-academia > p {
+  font-family: var(--fuente-texto);
+  font-size: 14px;
+  color: var(--color-plata);
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+
+/* fila de estandartes */
+.lista-temas {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  max-width: 960px;
+  margin: 0 auto;
+  counter-reset: tema;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+}
+
+/* cada estandarte */
+.lista-temas li {
+  position: relative;
+  isolation: isolate;
+  width: 170px;
+  min-height: 290px;
+  padding: 34px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(180deg, var(--borde-1), var(--borde-2));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 50% 100%, 0 calc(100% - 40px));
+  counter-increment: tema;
+  transform-origin: top center;
+  transition: transform 0.4s ease;
+}
+
+/* tela interior: deja una franja arriba (la barra) y un borde de 2px */
+.lista-temas li::after {
+  content: "";
+  position: absolute;
+  inset: 8px 2px 2px 2px;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--tela-1), var(--tela-2));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 38px), 50% 100%, 0 calc(100% - 38px));
+}
+
+/* número del estandarte */
+.lista-temas li::before {
+  content: counter(tema, decimal-leading-zero);
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--acento);
+  margin-bottom: 10px;
+}
+
+.lista-temas h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* línea corta arriba del título */
+.lista-temas h3::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  background-color: var(--acento);
+  margin: 0 auto 10px;
+}
+
+.lista-temas li p {
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-plata);
+}
+
+/* balanceo al pasar el mouse */
+.lista-temas li:hover {
+  transform: rotate(-2deg);
+}
+
+.lista-temas li:nth-child(even):hover {
+  transform: rotate(2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lista-temas li {
+    transition: none;
+  }
+
+  .lista-temas li:hover,
+  .lista-temas li:nth-child(even):hover {
+    transform: none;
+  }
+}
+
+/* celular: dos estandartes por fila */
+@media (max-width: 600px) {
+  #academia h1 {
+    font-size: 28px;
+  }
+
+  .lista-temas {
+    gap: 14px;
+  }
+
+  .lista-temas li {
+    width: calc(50% - 7px);
+    min-height: 260px;
+    padding: 28px 12px 58px;
+  }
+
+  .lista-temas li::before {
+    font-size: 34px;
+  }
+
+  .lista-temas h3 {
+    font-size: 15px;
+  }
+}
+
+/* pantallas anchas: Wololo a la izquierda, Creadores a la derecha */
+@media (min-width: 1100px) {
+  #academia {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  /* el título y el subtítulo ocupan las dos columnas */
+  #academia h1,
+  .subtitulo-academia {
+    grid-column: 1 / -1;
+  }
+
+  /* dentro de cada columna: 3 estandartes por fila */
+  .lista-temas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .lista-temas li {
+    width: auto;
+    padding: 34px 12px 64px;
+  }
+
+  .lista-temas h3 {
+    font-size: 15px;
+  }
+}
+
+/* pantallas anchas: línea delgada entre las dos columnas */
+@media (min-width: 1100px) {
+  #academia {
+    align-items: stretch;
+  }
+
+  #academia-creadores {
+    position: relative;
+  }
+
+  #academia-creadores::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -24px;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(205, 214, 230, 0.5) 15%,
+      rgba(205, 214, 230, 0.5) 85%,
+      transparent
+    );
+  }
+}
+
+/* hace que el atributo hidden siempre oculte */
+[hidden] {
+  display: none !important;
+}
+
+/* campo de archivo */
+.form-admin input[type="file"] {
+  padding: 6px;
+  cursor: pointer;
+}
+
+.form-admin input[type="file"]::file-selector-button {
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--color-azul-hielo);
+  background-color: rgba(91, 184, 232, 0.15);
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+/* vista previa del poster */
+.vista-previa-poster {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.vista-previa-poster img {
+  display: block;
+  width: 150px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  margin: 0 auto 6px;
+  border: 1px solid rgba(91, 184, 232, 0.25);
+  border-radius: 8px;
+  background-color: var(--color-negro);
+}
+
+/* formulario en modo edición */
+.form-admin.editando {
+  border-color: var(--color-azul-hielo);
+}
+
+/* botón de guardar del aviso */
+#btn-guardar-aviso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#btn-guardar-aviso:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+#btn-guardar-aviso.cargando {
+  cursor: wait;
+}
+
+/* botón de cancelar edición */
+#btn-cancelar-edicion-aviso {
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-plata);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+#btn-cancelar-edicion-aviso:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* mensaje debajo del formulario */
+#mensaje-aviso {
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  color: var(--color-plata);
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+#mensaje-aviso.error {
+  color: #e87979;
+}
+
+#mensaje-aviso.exito {
+  color: var(--color-azul-hielo);
+}
+
+/* lista de avisos en el panel */
+#lista-avisos .item-admin {
+  align-items: center;
+  gap: 14px;
+}
+
+#lista-avisos .item-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+#lista-avisos .item-texto .etiqueta {
+  overflow-wrap: anywhere;
+}
+
+.miniatura-aviso,
+.miniatura-vacia {
+  flex-shrink: 0;
+  width: 54px;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+}
+
+.miniatura-aviso {
+  display: block;
+  object-fit: cover;
+  border: 1px solid rgba(91, 184, 232, 0.25);
+  background-color: var(--color-negro);
+}
+
+.miniatura-vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--fuente-texto);
+  font-size: 9px;
+  color: rgba(205, 214, 230, 0.5);
+  border: 1px dashed rgba(205, 214, 230, 0.3);
+}
+
+.item-admin .item-texto .destino-aviso {
+  font-size: 11px;
+  color: rgba(205, 214, 230, 0.6);
+  margin-top: 2px;
+}
+
+.insignia-sin-imagen {
+  display: inline-block;
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  font-size: 10px;
+  color: #f0c36a;
+  background-color: rgba(240, 195, 106, 0.1);
+  border: 1px solid rgba(240, 195, 106, 0.35);
+  border-radius: 20px;
+  padding: 2px 8px;
+  margin-top: 6px;
+}
+
+/* celular: los botones pasan a una fila abajo */
+@media (max-width: 480px) {
+  #lista-avisos .item-admin {
+    flex-wrap: wrap;
+  }
+
+  #lista-avisos .item-acciones {
+    width: 100%;
+  }
+}
+
+/* panel de ajustes */
+.tarjeta-ajuste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 520px;
+  padding: 18px 20px;
+  background-color: var(--color-navy);
+  border: 1px solid rgba(91, 184, 232, 0.15);
+  border-radius: 10px;
+}
+
+.ajuste-texto {
+  flex: 1;
+  min-width: 220px;
+}
+
+.ajuste-texto h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 18px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.ajuste-texto p {
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-plata);
+}
+
+.ajuste-texto .ajuste-nota {
+  font-size: 11px;
+  color: rgba(205, 214, 230, 0.6);
+  margin-top: 6px;
+}
+
+/* interruptor */
+.interruptor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.interruptor input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.interruptor-pista {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.interruptor-pista::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.interruptor input:checked + .interruptor-pista {
+  background-color: #457b5d;
+  border-color: #457b5d;
+}
+
+.interruptor input:checked + .interruptor-pista::after {
+  transform: translateX(20px);
+}
+
+.interruptor input:focus-visible + .interruptor-pista {
+  outline: 2px solid var(--color-azul-hielo);
+  outline-offset: 2px;
+}
+
+.interruptor input:disabled + .interruptor-pista {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.interruptor-estado {
+  min-width: 84px;
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+/* mensaje de ajustes */
+#mensaje-ajustes {
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  color: var(--color-plata);
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+#mensaje-ajustes.error {
+  color: #e87979;
+}
+
+#mensaje-ajustes.exito {
+  color: var(--color-azul-hielo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interruptor-pista,
+  .interruptor-pista::after {
+    transition: none;
+  }
+}
+
+/* ============ MODO NAVIDEÑO ============ */
+/* Solo se activa cuando <html> tiene la clase modo-navideno */
+
+/* la decoración está oculta por defecto */
+.luces-navidad,
+.nieve-navidad {
+  display: none;
+}
+
+/* colores y piezas de nieve */
+html.modo-navideno {
+  --nav-rojo: #b10c27;
+  --nav-rojo-oscuro: #8a0a1f;
+  --nav-verde: #0f5448;
+  --nav-pino: #457b5d;
+  --nav-texto: #ffb3bc;
+  --nav-borde: rgba(69, 123, 93, 0.75);
+
+  /* nieve que se apoya sobre algo */
+  --nieve-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14V10Q6 5 14 8Q20 1 30 6Q38 2 46 7Q53 4 60 10V14Z' fill='%23f4f8ff'/%3E%3C/svg%3E");
+
+  /* nieve que cuelga desde arriba */
+  --nieve-tile-colgada: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0V5Q6 10 14 7Q20 13 30 9Q38 12 46 8Q53 11 60 5V0Z' fill='%23f4f8ff'/%3E%3C/svg%3E");
+
+  --color-navy: var(--nav-verde);
+  --color-azul-hielo: var(--nav-texto);
+}
+
+/* botones rellenos: rojo con texto blanco */
+html.modo-navideno .btn-discord,
+html.modo-navideno #btn-registrar-usuario,
+html.modo-navideno #btn-login,
+html.modo-navideno #btn-actualizar-elo,
+html.modo-navideno #btn-ir-login {
+  background-color: var(--nav-rojo);
+  color: #ffffff;
+}
+
+html.modo-navideno .btn-discord:hover,
+html.modo-navideno #btn-registrar-usuario:hover,
+html.modo-navideno #btn-login:hover,
+html.modo-navideno #btn-actualizar-elo:hover,
+html.modo-navideno #btn-ir-login:hover {
+  background-color: var(--nav-rojo-oscuro);
+}
+
+html.modo-navideno #btn-registrar-usuario:disabled,
+html.modo-navideno #btn-login:disabled {
+  background-color: var(--nav-rojo);
+}
+
+html.modo-navideno .spinner {
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+}
+
+/* bordes y detalles que eran azul */
+html.modo-navideno :is(.lista-novedades li, .card-acceso, .poster-aviso) {
+  border-color: var(--nav-borde);
+}
+
+html.modo-navideno :is(.card-acceso, .poster-aviso):hover {
+  border-color: var(--nav-texto);
+}
+
+html.modo-navideno .poster-aviso:hover {
+  box-shadow: 0 12px 26px rgba(255, 179, 188, 0.2);
+}
+
+html.modo-navideno #form-registro-usuario,
+html.modo-navideno #form-login-usuario,
+html.modo-navideno #form-actualizar-elo,
+html.modo-navideno #sesion-activa,
+html.modo-navideno .tarjeta-elo,
+html.modo-navideno .campo-whatsapp,
+html.modo-navideno .admins li {
+  border-color: var(--nav-borde);
+}
+
+html.modo-navideno .lista-novedades .fecha {
+  background-color: var(--nav-rojo);
+  color: #ffffff;
+}
+
+html.modo-navideno #categoria-actual {
+  background-color: rgba(177, 12, 39, 0.4);
+  border-color: var(--nav-rojo);
+}
+
+html.modo-navideno .menu a:hover,
+html.modo-navideno .btn-whatsapp:hover {
+  background-color: rgba(255, 179, 188, 0.14);
+}
+
+/* estandartes de la academia */
+html.modo-navideno #wololo-academy {
+  --acento: #ffb3bc;
+  --borde-1: #d9304e;
+  --borde-2: #8a0a1f;
+  --tela-1: #0f5448;
+  --tela-2: #093a31;
+}
+
+html.modo-navideno #academia-creadores {
+  --acento: #f4f8ff;
+  --borde-1: #f4f8ff;
+  --borde-2: #457b5d;
+  --tela-1: #1e5a49;
+  --tela-2: #0a2d26;
+}
+
+/* ---------- alfombras de nieve ---------- */
+
+/* los títulos se ajustan al ancho del texto para que la nieve no sobre */
+html.modo-navideno :is(#inicio h1, #novedades h2, #avisos h2, #informacion h2, #registro-usuario h1, #login-usuario h1, #mi-cuenta h1, #miembros h1, #academia h1, .bloque-academia h2) {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html.modo-navideno #avisos h2 {
+  padding: 0;
+}
+
+/* referencia para ubicar la nieve */
+html.modo-navideno :is(.btn-discord, .btn-whatsapp, #btn-registrar-usuario, #btn-login, #btn-actualizar-elo, #btn-ir-login, #sesion-activa, .card-acceso, .lista-novedades li, .poster-aviso, #inicio h1, #novedades h2, #avisos h2, #informacion h2, #registro-usuario h1, #login-usuario h1, #mi-cuenta h1, #miembros h1, #academia h1, .bloque-academia h2) {
+  position: relative;
+}
+
+/* la nieve en sí: una tira que se repite a lo ancho */
+html.modo-navideno :is(.btn-discord, .btn-whatsapp, #btn-registrar-usuario, #btn-login, #btn-actualizar-elo, #btn-ir-login, #sesion-activa, .card-acceso, .lista-novedades li, #inicio h1, #novedades h2, #avisos h2, #informacion h2, #registro-usuario h1, #login-usuario h1, #mi-cuenta h1, #miembros h1, #academia h1, .bloque-academia h2)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: var(--nieve-tile) repeat-x center bottom / auto 100%;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+/* tamaño y posición según el elemento */
+html.modo-navideno :is(.btn-discord, .btn-whatsapp, #btn-registrar-usuario, #btn-login, #btn-actualizar-elo, #btn-ir-login, #sesion-activa)::before {
+  top: -9px;
+  left: 8%;
+  right: 8%;
+  height: 12px;
+}
+
+html.modo-navideno :is(.card-acceso, .lista-novedades li)::before {
+  top: -10px;
+  left: 6%;
+  right: 6%;
+  height: 14px;
+}
+
+html.modo-navideno :is(#inicio h1, #novedades h2, #avisos h2, #informacion h2, #registro-usuario h1, #login-usuario h1, #mi-cuenta h1, #miembros h1, #academia h1, .bloque-academia h2)::before {
+  top: -0.3em;
+  left: -0.12em;
+  right: -0.12em;
+  height: 0.5em;
+}
+
+/* posters: la nieve cuelga sobre el borde de arriba, por dentro */
+html.modo-navideno .poster-aviso::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: var(--nieve-tile-colgada) repeat-x center top / auto 100%;
+  pointer-events: none;
+}
+
+/* estandartes: la nieve cuelga sobre la tela */
+html.modo-navideno .lista-temas li::after {
+  background:
+    var(--nieve-tile-colgada) repeat-x center top / auto 20px,
+    linear-gradient(180deg, var(--tela-1), var(--tela-2));
+}
+
+/* ---------- luces ---------- */
+
+html.modo-navideno .luces-navidad {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 80;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 18'%3E%3Cpath d='M0 3Q23 15 46 3' fill='none' stroke='%23456b57' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left top / 46px 18px;
+}
+
+.luz {
+  position: relative;
+  flex: 0 0 46px;
+  height: 40px;
+}
+
+/* casquillo */
+.luz::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  background-color: #1d2b25;
+  border-radius: 1px 1px 2px 2px;
+}
+
+/* bombillo */
+.luz::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 10px;
+  height: 17px;
+  margin-left: -5px;
+  border-radius: 50% 50% 55% 55% / 35% 35% 65% 65%;
+  background-color: var(--c, #fff1c9);
+  box-shadow: 0 0 10px 3px var(--c, #fff1c9);
+  animation: parpadeo-luz 2.6s ease-in-out infinite;
+}
+
+.luz:nth-child(5n + 1) { --c: #ff3b55; }
+.luz:nth-child(5n + 2) { --c: #35d07f; }
+.luz:nth-child(5n + 3) { --c: #ffd54a; }
+.luz:nth-child(5n + 4) { --c: #4aa8ff; }
+.luz:nth-child(5n + 5) { --c: #fff1c9; }
+
+.luz:nth-child(odd)::before { animation-delay: -1.3s; }
+.luz:nth-child(3n)::before { animation-delay: -0.6s; }
+.luz:nth-child(4n)::before { animation-delay: -2s; }
+
+@keyframes parpadeo-luz {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ---------- nieve cayendo ---------- */
+
+html.modo-navideno .nieve-navidad {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 90;
+}
+
+.copo {
+  position: absolute;
+  top: -12px;
+  left: var(--x, 50%);
+  width: var(--tam, 5px);
+  height: var(--tam, 5px);
+  border-radius: 50%;
+  background-color: #ffffff;
+  opacity: var(--op, 0.85);
+  animation: caer-copo var(--dur, 10s) linear infinite;
+  animation-delay: var(--retraso, 0s);
+  will-change: transform;
+}
+
+@keyframes caer-copo {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--deriva, 20px), 55vh, 0);
+  }
+  to {
+    transform: translate3d(calc(var(--deriva, 20px) * -0.5), 112vh, 0);
+  }
+}
+
+/* sin movimiento si el dispositivo lo pide */
+@media (prefers-reduced-motion: reduce) {
+  html.modo-navideno .nieve-navidad {
+    display: none;
+  }
+
+  .luz::before {
+    animation: none;
   }
 }

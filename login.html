@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/logoVantage.png" type="image/png">
   <title>Iniciar sesión — Vantage Community</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="navidad-temprano.js"></script>
 </head>
 <body>
+
+  <!-- decoración navideña: la llena el JS y solo se ve en modo navideño -->
+    <div id="luces-navidad" class="luces-navidad" aria-hidden="true"></div>
+    <div id="nieve-navidad" class="nieve-navidad" aria-hidden="true"></div>
 
   <header>
     <nav id="nav-principal">
       <div class="logo">
-        <img src="assets/logoVantage.png" alt="Logo Vantage Community">
+        <img src="assets/logoVantage.png" data-src-navidad="assets/logo-navidad.png" alt="Logo Vantage Community">
         <span>Vantage</span>
       </div>
 
@@ -76,6 +82,7 @@
     <p class="copyright">&copy; 2026 Vantage Community Esports. Todos los derechos reservados.</p>
   </footer>
 
+  <script src="navidad.js"></script>
   <script src="hash.js"></script>
   <script src="login.js"></script>
   <script src="script.js"></script>

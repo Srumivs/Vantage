@@ -239,7 +239,97 @@ formAviso.addEventListener('submit', function (evento) {
     });
 });
 
+
+// ---------- AJUSTES (modo navideño) ----------
+
+const interruptorNavidad = document.getElementById('interruptor-navidad');
+const estadoNavidad = document.getElementById('estado-navidad');
+const mensajeAjustes = document.getElementById('mensaje-ajustes');
+
+let guardandoAjuste = false;
+
+function mostrarMensajeAjustes(texto, tipo) {
+  mensajeAjustes.textContent = texto;
+  mensajeAjustes.className = tipo || '';
+}
+
+function pintarEstadoNavidad(encendido) {
+  interruptorNavidad.checked = encendido;
+  estadoNavidad.textContent = encendido ? 'Activado' : 'Desactivado';
+}
+
+// guarda el estado en este navegador, para que al abrir el sitio ya se vea el cambio
+function guardarEstadoLocalNavidad(encendido) {
+  try {
+    localStorage.setItem('modoNavidadVantage', encendido ? 'true' : 'false');
+    localStorage.setItem('modoNavidadVantageRevisado', String(Date.now()));
+  } catch (error) {
+    // sin almacenamiento: no pasa nada
+  }
+}
+
+function cargarAjustes() {
+  fetch(APPS_SCRIPT_URL + '?accion=config', { cache: 'no-store' })
+    .then(function (respuesta) { return respuesta.json(); })
+    .then(function (resultado) {
+      if (typeof resultado.modoNavidad !== 'boolean') {
+        throw new Error('Respuesta no válida');
+      }
+
+      pintarEstadoNavidad(resultado.modoNavidad);
+      interruptorNavidad.disabled = false;
+    })
+    .catch(function () {
+      estadoNavidad.textContent = 'No disponible';
+      mostrarMensajeAjustes('No se pudo leer el ajuste. Recarga la página.', 'error');
+    });
+}
+
+interruptorNavidad.addEventListener('change', async function () {
+  if (guardandoAjuste) return;
+
+  const nuevoValor = interruptorNavidad.checked;
+
+  guardandoAjuste = true;
+  interruptorNavidad.disabled = true;
+  estadoNavidad.textContent = 'Guardando...';
+  mostrarMensajeAjustes('');
+
+  try {
+    const respuesta = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        accion: 'guardar_config',
+        modoNavidad: nuevoValor,
+        nickAdmin: nickAdmin,
+        contrasenaAdmin: contrasenaAdmin
+      })
+    });
+    const resultado = await respuesta.json();
+
+    if (resultado.status === 'ok') {
+      pintarEstadoNavidad(nuevoValor);
+      guardarEstadoLocalNavidad(nuevoValor);
+      mostrarMensajeAjustes(
+        nuevoValor ? 'Modo navideño activado.' : 'Modo navideño desactivado.',
+        'exito'
+      );
+    } else {
+      pintarEstadoNavidad(!nuevoValor);
+      mostrarMensajeAjustes(resultado.message || 'No se pudo guardar.', 'error');
+    }
+  } catch (error) {
+    pintarEstadoNavidad(!nuevoValor);
+    mostrarMensajeAjustes('No se pudo conectar. Intenta de nuevo.', 'error');
+  } finally {
+    guardandoAjuste = false;
+    interruptorNavidad.disabled = false;
+  }
+});
+
 // ---------- CARGA INICIAL ----------
 
 cargarNovedades();
 cargarAvisos();
+cargarAjustes();

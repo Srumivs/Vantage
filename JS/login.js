@@ -75,11 +75,11 @@ formLogin.addEventListener('submit', async function (evento) {
       if (resultado.esAdmin) {
         localStorage.setItem('esAdminVantage', 'true');
         mostrarMensaje('Sesión de administrador. Redirigiendo...', 'exito');
-        window.location.href = 'panel-admin.html';
+        window.location.href = 'HTML/panel-admin.html';
       } else {
         localStorage.removeItem('esAdminVantage');
         mostrarMensaje('Sesión iniciada. Redirigiendo...', 'exito');
-        window.location.href = 'index.html';
+        window.location.href = 'HTML/index.html';
       }
     } else {
       terminarCarga();

@@ -157,7 +157,7 @@ formRegistro.addEventListener('submit', async function (evento) {
       // el botón se queda bloqueado hasta el redireccionamiento
       mostrarMensaje('Cuenta creada. Redirigiendo a login...', 'exito');
       setTimeout(function () {
-        window.location.href = 'login.html';
+        window.location.href = 'HTML/login.html';
       }, 2000);
     } else {
       terminarCarga();

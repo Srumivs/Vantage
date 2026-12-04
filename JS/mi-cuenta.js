@@ -2,7 +2,7 @@ const nickCuenta = localStorage.getItem('nickVantage');
 const contrasenaCuenta = localStorage.getItem('contrasenaVantage');
 
 if (!nickCuenta || !contrasenaCuenta) {
-  window.location.href = 'login.html';
+  window.location.href = 'HTML/login.html';
 }
 
 const eloActualEl = document.getElementById('elo-actual');

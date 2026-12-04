@@ -7,7 +7,7 @@ const nickAdmin = localStorage.getItem('nickVantage');
 const contrasenaAdmin = localStorage.getItem('contrasenaVantage');
 
 if (esAdmin !== 'true') {
-  window.location.href = 'login.html';
+  window.location.href = 'HTML/login.html';
 }
 
 document.getElementById('nick-admin-sesion').textContent = nickAdmin;
@@ -16,7 +16,7 @@ document.getElementById('btn-cerrar-sesion-admin').addEventListener('click', fun
   localStorage.removeItem('nickVantage');
   localStorage.removeItem('esAdminVantage');
   localStorage.removeItem('contrasenaVantage');
-  window.location.href = 'login.html';
+  window.location.href = 'HTML/login.html';
 });
 
 // ---------- PESTAÑAS ----------

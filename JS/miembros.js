@@ -2,7 +2,7 @@ const nickMiembros = localStorage.getItem('nickVantage');
 const contrasenaMiembros = localStorage.getItem('contrasenaVantage');
 
 if (!nickMiembros || !contrasenaMiembros) {
-  window.location.href = 'login.html';
+  window.location.href = 'HTML/login.html';
 }
 
 const listaMiembros = document.getElementById('lista-miembros');
